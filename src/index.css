@@ -1,0 +1,121 @@
+@import "tailwindcss";
+/* Fonts are bundled with the app (no request to a font service). */
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/*
+ * Kertas theme: a soft pastel canvas, white cards with light borders, black
+ * for the main actions. These colors style the app only. The resume is drawn
+ * from the PDF (see src/pdf), and its page in the preview stays crisp white.
+ *
+ *   primary  solid black (#111111): main buttons and the active pill in a switch
+ *   stone    soft neutral grays for text, borders, fills and secondary buttons
+ *   sage     muted green, only for status: checks passed, matched keywords, ready
+ */
+@theme {
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-page: #f5f5f7; /* under the pastel canvas, and boxes nested inside cards */
+  --color-card: #ffffff; /* cards, menus and dialogs */
+  --color-well: #f4f4f5; /* soft gray fills */
+  --color-ink: #18181b; /* main text */
+  --color-primary: #111111; /* main buttons and active pills */
+  --color-primary-hover: #2b2b2b;
+
+  /* Replaces Tailwind's stone with soft neutral grays (no warm or cool cast). */
+  --color-stone-50: #fafafa;
+  --color-stone-100: #f4f4f5;
+  --color-stone-200: #e7e7ea;
+  --color-stone-300: #d5d5da;
+  --color-stone-400: #8c8c94; /* hints and placeholders */
+  --color-stone-500: #6b6b73; /* secondary text */
+  --color-stone-600: #53535b;
+  --color-stone-700: #3f3f46;
+  --color-stone-800: #2a2a2f;
+  --color-stone-900: #18181b;
+  --color-stone-950: #111111;
+
+  /* Muted sage, for status only. */
+  --color-sage-50: #f1f5f2;
+  --color-sage-100: #e0eae4;
+  --color-sage-200: #c4d6cc;
+  --color-sage-300: #a0bcae;
+  --color-sage-400: #7a9d8c;
+  --color-sage-500: #5e8372;
+  --color-sage-600: #537766;
+  --color-sage-700: #4a6b5d;
+  --color-sage-800: #3c574c;
+  --color-sage-900: #2f453c;
+  --color-sage-950: #1e2d27;
+
+  --shadow-soft: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px -12px rgb(17 17 17 / 0.1);
+  --shadow-soft-lg: 0 2px 6px rgb(17 17 17 / 0.05), 0 18px 40px -16px rgb(17 17 17 / 0.18);
+
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    line-height: 1.6;
+  }
+
+  /*
+   * The app's canvas: soft lavender, sky, mint and peach washes at the corners.
+   * A fixed layer, so it stays put while the page scrolls (and works on iOS,
+   * which ignores background-attachment: fixed).
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70rem 48rem at 0% 0%, #e4ddf6 0%, transparent 65%),
+      radial-gradient(64rem 44rem at 100% 0%, #dbe8f6 0%, transparent 65%),
+      radial-gradient(68rem 48rem at 100% 100%, #dcede3 0%, transparent 65%),
+      radial-gradient(62rem 44rem at 0% 100%, #f5e4da 0%, transparent 65%),
+      var(--color-page);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: #e2def0;
+  }
+
+  /* Keyboard focus: a black ring with a small gap, instead of the system accent color. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+dialog {
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+dialog::backdrop {
+  background: rgb(17 17 17 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
