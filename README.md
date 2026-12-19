@@ -1,18 +1,64 @@
-# Kertas
-
-Kertas ("paper" in Malay and Indonesian) is a browser-only resume builder that produces PDFs applicant tracking systems (ATS) can read.
-Importing and checking use plain, deterministic rules, and the app works fully without AI. An **optional AI assistant**
-uses your own API key (see below). No account and no app server are needed: resume data stays in the browser
-(it autosaves to `localStorage`) unless you turn on AI, in which case only the text a feature needs goes straight to your AI provider.
-
 ## Run it
 
+You need [Node.js](https://nodejs.org) 20.19+ or 22.12+.
+
+1. In this folder, install the packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Start the app:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open the address it prints, usually http://localhost:5173.
+
+Other commands:
+
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm test           # unit + round-trip tests
-npm run build      # static site in dist/ (host anywhere)
+npm test           # unit and round-trip tests
+npm run build      # builds a static site into dist/
+npm run preview    # serves the built site locally
 ```
+
+The built site in `dist/` is plain files with no server code, so any static host can serve it (GitHub Pages, Netlify,
+Cloudflare Pages, or your own web server).
+
+## How to use
+
+1. **Start.** The first screen offers three ways in:
+   - **Import from LinkedIn**: on your LinkedIn profile, click **More** (or **Resources**) → **Save to PDF**, then
+     choose that PDF.
+   - **Import my resume**: choose a PDF, Word (`.docx`) or text file, or drag it onto the page.
+   - **Start from scratch**: a blank form.
+2. **Check the import.** A summary shows what was found. Fields the reader was unsure about are highlighted, and text
+   it couldn't place is listed so you can copy it into the right field. When you import into a resume that already has
+   content (**Import** in the toolbar), choose **Add to my resume** or **Replace my resume**.
+3. **Fill in your resume** in the left column, one card per section. Write bullet points one per line. The bullet
+   check under each job and project points out weak openings and offers one-click fixes. Use the arrows on a card to
+   move the section and the eye to hide it. **Add a section** at the bottom adds more, including your own sections.
+4. **Choose the look.** Pick **Classic**, **Modern** or **Compact** in the toolbar (on smaller screens, above the preview).
+   **Design** also sets the text size, margins, paper size (Letter or A4) and date format. The preview on the right
+   is the real PDF, with its page count.
+5. **Check it.** The **ATS check** tab lists what to fix; click an item to jump to the field. Switch to **What the
+   ATS sees** to read your PDF the way a tracking system does.
+6. **Click Download PDF.**
+
+On a phone or a narrow window, the tabs along the bottom switch between the editor, the preview and the checks.
+
+Everything saves automatically in this browser as you type. Nothing is uploaded, so clearing the browser's site data
+deletes it. Keep a copy with **⋯ → Save a backup**, and bring it back with **Restore from backup** (on another
+browser or computer too).
+
+**More than one job?** Open the resume switcher above the editor (it shows the resume's name) and choose **Copy for another job**:
+each copy keeps its own job posting and cover letter. **New blank resume** and **Rename** are in the same menu.
+The **Resume / Cover letter** switch next to it opens that resume's cover letter, which downloads as its own PDF.
+
+**AI is optional.** Click **Add AI** to use your own API key for writing help, tailoring and interview prep (see
+[Optional AI assistant](#optional-ai-assistant-bring-your-own-key) below).
 
 ## Features
 
